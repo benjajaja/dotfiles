@@ -95,7 +95,7 @@ in {
         no-neck-pain-nvim
 
         plenary-nvim
-        null-ls-nvim
+        none-ls-nvim
         typescript-tools-nvim
         nvim-dap
         nvim-dap-ui

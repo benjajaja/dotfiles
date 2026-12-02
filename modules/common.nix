@@ -1,5 +1,5 @@
 # Common NixOS configuration shared across all machines
-{ config, pkgs, pkgs-unstable, lib, inputs, mdfried, claude-code, ... }:
+{ config, pkgs, pkgs-unstable, lib, inputs, claude-code, ... }:
 
 let
   git-recent = pkgs.callPackage ../packages/git-recent.nix {};
@@ -124,13 +124,15 @@ in
   nixpkgs.config.permittedInsecurePackages = [
     "olm-3.2.16"
   ];
-
   nixpkgs.config.packageOverrides = pkgs: {
     steam = pkgs.steam.override {
       extraPkgs = pkgs: with pkgs; [
         libgdiplus
       ];
     };
+  };
+  nixpkgs.config.problems.handlers = {
+    paste.broken = "warn"; # or "ignore"
   };
 
   security.sudo.enable = true;
@@ -207,9 +209,7 @@ in
 
     # wm session
     hsetroot
-    trayer
     networkmanagerapplet
-    pa_applet
     pasystray
     pavucontrol
     pulseaudio
@@ -241,7 +241,6 @@ in
     kitty
     xterm
     contour
-    ctx
     wezterm
     kdePackages.konsole
     ghostty
@@ -262,7 +261,6 @@ in
     chromium
     libreoffice
     inkscape
-    gnomecast
     nheko
     kdePackages.neochat
     fractal
@@ -270,7 +268,7 @@ in
     iamb
     dino
 
-    mdfried.packages.${pkgs.stdenv.hostPlatform.system}.default
+    mdfried
     glow
     ncdu
     gnupg
