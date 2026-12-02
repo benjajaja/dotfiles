@@ -4,6 +4,21 @@
 let
   git-recent = pkgs.callPackage ../packages/git-recent.nix {};
   trenchbroom = pkgs.callPackage ../packages/trenchbroom.nix {};
+
+  # Directories under ./fonts containing .ttf files; add a name here to install a font.
+  localFonts = [
+    "spectral"
+    "Zen_Old_Mincho"
+    "BioRhyme_Expanded"
+    "Flamenco"
+    "Graduate"
+    "Stint_Ultra_Expanded"
+    "manufacturing-consent"
+  ];
+  mkLocalFont = dir: pkgs.runCommand "${dir}-fonts" {} ''
+    mkdir -p $out/share/fonts/truetype
+    cp ${./fonts + "/${dir}"}/*.ttf $out/share/fonts/truetype/
+  '';
 in
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -278,6 +293,7 @@ in
     niv
     nodejs
     ffmpeg
+    mpv
     losslesscut-bin
     watchexec
     gmetronome
@@ -426,14 +442,6 @@ in
   };
 
   fonts.packages = with pkgs; [
-    (pkgs.runCommand "spectral-fonts" {} ''
-      mkdir -p $out/share/fonts/truetype
-      cp ${./fonts/spectral}/*.ttf $out/share/fonts/truetype/
-    '')
-    (pkgs.runCommand "manufacturing-consent-fonts" {} ''
-      mkdir -p $out/share/fonts/truetype
-      cp ${./fonts/manufacturing-consent}/*.ttf $out/share/fonts/truetype/
-    '')
     corefonts
     fira-code
     fira-mono
@@ -459,7 +467,7 @@ in
     unifont
     dejavu_fonts
     symbola
-  ];
+  ] ++ map mkLocalFont localFonts;
 
   programs = {
     bash = {
