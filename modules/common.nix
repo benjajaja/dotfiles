@@ -525,6 +525,17 @@ in
             IdentityFile /home/gipsy/.ssh/id_ecdsa_github
             IdentitiesOnly yes
 
+        # Home devices
+        Host ops
+            IdentityFile /home/gipsy/.ssh/id_ed25519_home
+            IdentitiesOnly yes
+
+        Host router 192.168.8.1
+            HostName 192.168.8.1
+            User root
+            IdentityFile /home/gipsy/.ssh/id_ed25519_home
+            IdentitiesOnly yes
+
         Host eu.nixbuild.net
         PubkeyAcceptedKeyTypes ssh-ed25519
         ServerAliveInterval 60
