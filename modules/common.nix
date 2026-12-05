@@ -517,6 +517,14 @@ in
     ssh = {
       startAgent = false;
       extraConfig = ''
+        # GitHub: dedicated key + hybrid post-quantum key exchange (mlkem768x25519).
+        # Old ~/.ssh/id_ed25519 stays registered on GitHub as fallback; to roll back,
+        # remove this block.
+        Host github.com
+            KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+            IdentityFile /home/gipsy/.ssh/id_ecdsa_github
+            IdentitiesOnly yes
+
         Host eu.nixbuild.net
         PubkeyAcceptedKeyTypes ssh-ed25519
         ServerAliveInterval 60

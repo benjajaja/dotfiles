@@ -220,19 +220,11 @@ return {
     git = {
       enable = true;
       lfs.enable = true;
-      includes = [{
-        contents = {
-          gpg = {
-            format = "ssh";
-          };
-          user = {
-            signingkey = "/home/gipsy/.ssh/id_ed25519.pub";
-          };
-          commit = {
-            gpgSign = true;
-          };
-        };
-      }];
+      signing = {
+        format = "ssh";
+        key = "/home/gipsy/.ssh/id_ecdsa_github.pub";
+        signByDefault = true;
+      };
       settings = {
         core = {
           pager = "delta";
